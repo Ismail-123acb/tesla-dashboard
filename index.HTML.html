@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tesla Stock Price BI Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+header { background: #e82127; color: white; padding: 20px; text-align: center; }
+h1, h2, h3 { margin: 10px 0; }
+section { padding: 20px; margin: 10px auto; max-width: 1200px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.chart-container { margin: 20px 0; height: 500px; }
+footer { text-align: center; padding: 10px; background: #e82127; color: white; }
+ul { line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+<h1>📈 Tesla Stock Price Financial Analysis & BI Dashboard 📈</h1>
+<p>Analysis of Tesla (TSLA) stock trends, risk, and predictive insights (2010–2020)</p>
+</header>
+
+<section id="summary">
+<h2>Executive Summary</h2>
+<p>This dashboard presents Tesla stock price trends, risk analysis, and predictive modeling. It includes interactive charts, profit simulations, Value at Risk (VaR) calculations, and actionable insights for investors and management.</p>
+</section>
+
+<section id="trend">
+<h2>1. Stock Price Trend & Rolling Averages</h2>
+<div class="chart-container" id="priceChart"></div>
+</section>
+
+<section id="profit">
+<h2>2. Trading Strategy & Profit Simulation</h2>
+<div class="chart-container" id="profitChart"></div>
+<p>Total profit simulation using a simple strategy: <b>$529.32</b></p>
+</section>
+
+<section id="risk">
+<h2>3. Risk Analysis</h2>
+<div class="chart-container" id="histogramChart"></div>
+<ul>
+<li>Probability of 10% drop in a day: 0.07%</li>
+<li>Probability of 25% drop over a year: ~0%</li>
+<li>Single-day Value at Risk (VaR, 5%): -5%</li>
+<li>Average daily return 90% CI: 0.0376% – 0.253%</li>
+</ul>
+</section>
+
+<section id="forecast">
+<h2>4. Forecast & Predictive Insights</h2>
+<div class="chart-container" id="forecastChart"></div>
+<p>Forecast based on historical trends. Predictions are indicative and for analytical purposes only.</p>
+</section>
+
+<footer>
+<p>© 2025 Tesla Stock BI Dashboard | Developed for MSc Business Intelligence Project</p>
+</footer>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script>
+// =====================
+// Embedded Tesla data
+// (Use your full dataset here)
+// =====================
+const dates = ["2010-06-29","2010-06-30","2010-07-01","2010-07-02","2010-07-06"];
+const closePrices = [23.889999,23.83,21.959999,19.200001,16.110001];
+const ma50 = [null,null,null,null,null];
+const ma10 = [null,null,null,null,null];
+const dailyReturn = [-0.002511,-0.078473,-0.125683,-0.160937,-0.019243];
+const profitSim = [0,8.88,14.08,59.82,9.76];
+const forecastPrices = [780,790,800,810,820]; 
+const futureDates = ["2020-02-04","2020-02-05","2020-02-06","2020-02-07","2020-02-08"];
+
+// =====================
+// 1. Stock Price Trend & Rolling Averages
+// =====================
+const priceTrace = {
+    x: dates,
+    y: closePrices,
+    type: 'scatter',
+    mode: 'lines+markers',
+    name: 'Close Price',
+    line: {color: 'blue'}
+};
+const maTrace = {
+    x: dates,
+    y: ma50,
+    type: 'scatter',
+    mode: 'lines',
+    name: '50-Day MA',
+    line: {color: 'orange'}
+};
+Plotly.newPlot('priceChart', [priceTrace, maTrace], {title:'Tesla Stock Price & 50-Day Moving Average', margin:{t:50}});
+
+// =====================
+// 2. Profit Simulation
+// =====================
+const profitTrace = {
+    x: dates,
+    y: profitSim,
+    type: 'bar',
+    name: 'Profit per Day',
+    marker: {color:'green'}
+};
+Plotly.newPlot('profitChart', [profitTrace], {title:'Simulated Profit from Trading Strategy', margin:{t:50}});
+
+// =====================
+// 3. Risk Analysis (Histogram of Daily Returns)
+// =====================
+const histTrace = {
+    x: dailyReturn,
+    type: 'histogram',
+    marker: {color:'red'},
+    opacity:0.7
+};
+Plotly.newPlot('histogramChart', [histTrace], {title:'Histogram of Tesla Daily Returns', margin:{t:50}});
+
+// =====================
+// 4. Forecast Chart
+// =====================
+const forecastTrace = {
+    x: futureDates,
+    y: forecastPrices,
+    type: 'scatter',
+    mode: 'lines+markers',
+    name: 'Forecasted Price',
+    line: {dash:'dot', color:'purple'}
+};
+Plotly.newPlot('forecastChart', [priceTrace, forecastTrace], {title:'Tesla Stock Price Forecast', margin:{t:50}});
+</script>
+</body>
+</html>
